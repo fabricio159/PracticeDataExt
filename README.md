@@ -1,5 +1,14 @@
 # DataExtProject
 
+A small Python framework for HTTP data extraction, built on [httpx](https://www.python-httpx.org/) (with HTTP/2) and [parsel](https://parsel.readthedocs.io/) for HTML parsing.
+
+- **`week01_http.client`**: the core. `create_client()` returns an `httpx.Client` with browser-like headers, timeouts and redirect handling. `fetch()`, `get()` and `post()` retry network errors and retryable status codes (429, 5xx) with exponential backoff plus jitter, follow `Retry-After`, and only retry non-idempotent methods (POST, PATCH) when asked to. When every attempt fails they raise `FetchError`.
+- **`week01_http.login`**: a CSRF-token login flow for quotes.toscrape.com.
+- **`week01_http.scrape`**: logs in, scrapes quote pages into structured records, and writes `quotes.json`.
+- **`week01_http.status_probe`**: shows how the client reacts to different HTTP status codes.
+
+Tests run offline by default (`pytest-httpx` fakes the HTTP calls). Tests that hit the live site are marked `network`.
+
 ## Setup
 
 ```bash
